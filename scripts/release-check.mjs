@@ -108,6 +108,13 @@ for (const file of ['jogos-digitais-piloto-trilha.html','jogos-digitais-piloto-s
 }
 
 requireText(testIndex, '12 DISCIPLINAS', 'teste/index.html');
+for (const file of ['jogos-diagnostica.html','jogos-diagnostica-trilha.html','jogos-diagnostica-simulado.html','jogos-diagnostica-prova.html','jogos-diagnostica-dados.js','jogos-diagnostica-trilha.js','jogos-diagnostica-simulado.js','jogos-diagnostica-prova.js','jogos-diagnostica.css']) requireFile(`teste/${file}`);
+for (const file of ['jogos-diagnostica-trilha.html','jogos-diagnostica-simulado.html','jogos-diagnostica-prova.html']) requireText(testIndex, `href="${file}"`, 'teste/index.html');
+requireText(testIndex, '2ª etapa · Avaliação Diagnóstica SEDUC', 'teste/index.html');
+const seducExam = read('teste/jogos-diagnostica-prova.js');
+for (const marker of ["jogos-diagnostica-seduc", 'portal-avaliacoes-homologacao.hebersonmiliano.chatgpt.site', '/api/start', '/api/submit']) requireText(seducExam, marker, 'teste/jogos-diagnostica-prova.js');
+if (seducExam.includes('correct:') || read('teste/jogos-diagnostica-prova.html').includes('Painel do professor')) throw new Error('A prova diagnóstica expõe o gabarito ou o painel do professor.');
+requireText(read('teste/painel-professor.html'), "id:'jogos-diagnostica-seduc'", 'teste/painel-professor.html');
 requireFile('teste/fundamentos-ds.html');
 requireText(testIndex, 'href="fundamentos-ds.html"', 'teste/index.html');
 const dsExam = read('teste/fundamentos-ds.html');
