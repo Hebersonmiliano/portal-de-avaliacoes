@@ -25,6 +25,16 @@ const disciplines = [
 
 const index = read('index.html');
 requireText(index, '12 DISCIPLINAS', 'index.html');
+requireText(index, '2ª etapa · Avaliação Diagnóstica SEDUC', 'index.html');
+for (const file of ['jogos-diagnostica.html','jogos-diagnostica-trilha.html','jogos-diagnostica-simulado.html','jogos-diagnostica-prova.html','jogos-diagnostica-dados.js','jogos-diagnostica-trilha.js','jogos-diagnostica-simulado.js','jogos-diagnostica-prova.js','jogos-diagnostica.css']) requireFile(file);
+for (const file of ['jogos-diagnostica-trilha.html','jogos-diagnostica-simulado.html','jogos-diagnostica-prova.html']) requireText(index, `href="${file}"`, 'index.html');
+const seducProduction = read('jogos-diagnostica-prova.js');
+for (const marker of ['jogos-diagnostica-seduc','https://provabd.hebersonmiliano.chatgpt.site','/api/start','/api/submit']) requireText(seducProduction, marker, 'jogos-diagnostica-prova.js');
+for (const file of ['jogos-diagnostica.html','jogos-diagnostica-trilha.html','jogos-diagnostica-simulado.html','jogos-diagnostica-prova.html','jogos-diagnostica-trilha.js','jogos-diagnostica-simulado.js','jogos-diagnostica-prova.js']) {
+  const content=read(file);
+  if (content.includes('AMBIENTE DE TESTE')||content.includes('noindex,nofollow')||content.includes('portal-avaliacoes-homologacao')||content.includes('portal-teste-')||content.includes('correct:')) throw new Error(`Marcador de teste ou gabarito em produção: ${file}`);
+}
+requireText(read('painel-professor.html'), "id:'jogos-diagnostica-seduc'", 'painel-professor.html');
 if (index.includes('6 DISCIPLINAS')) throw new Error('O portal voltou a informar apenas 6 disciplinas.');
 for (const [name, file] of disciplines) {
   requireText(index, name, 'index.html');
