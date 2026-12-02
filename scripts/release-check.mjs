@@ -25,7 +25,7 @@ const disciplines = [
 
 const index = read('index.html');
 requireText(index, '12 DISCIPLINAS', 'index.html');
-requireText(index, '2ª etapa · Avaliação Diagnóstica SEDUC', 'index.html');
+requireText(index, '2ª ETAPA-SAEP-TRILHA-SIMULADO-PROVA', 'index.html');
 for (const file of ['jogos-diagnostica.html','jogos-diagnostica-trilha.html','jogos-diagnostica-simulado.html','jogos-diagnostica-prova.html','jogos-diagnostica-dados.js','jogos-diagnostica-trilha.js','jogos-diagnostica-simulado.js','jogos-diagnostica-prova.js','jogos-diagnostica.css']) requireFile(file);
 for (const file of ['jogos-diagnostica-trilha.html','jogos-diagnostica-simulado.html','jogos-diagnostica-prova.html']) requireText(index, `href="${file}"`, 'index.html');
 const seducProduction = read('jogos-diagnostica-prova.js');
@@ -120,7 +120,7 @@ for (const file of ['jogos-digitais-piloto-trilha.html','jogos-digitais-piloto-s
 requireText(testIndex, '12 DISCIPLINAS', 'teste/index.html');
 for (const file of ['jogos-diagnostica.html','jogos-diagnostica-trilha.html','jogos-diagnostica-simulado.html','jogos-diagnostica-prova.html','jogos-diagnostica-dados.js','jogos-diagnostica-trilha.js','jogos-diagnostica-simulado.js','jogos-diagnostica-prova.js','jogos-diagnostica.css']) requireFile(`teste/${file}`);
 for (const file of ['jogos-diagnostica-trilha.html','jogos-diagnostica-simulado.html','jogos-diagnostica-prova.html']) requireText(testIndex, `href="${file}"`, 'teste/index.html');
-requireText(testIndex, '2ª etapa · Avaliação Diagnóstica SEDUC', 'teste/index.html');
+requireText(testIndex, '2ª ETAPA-SAEP-TRILHA-SIMULADO-PROVA', 'teste/index.html');
 const seducExam = read('teste/jogos-diagnostica-prova.js');
 for (const marker of ["jogos-diagnostica-seduc", 'portal-avaliacoes-homologacao.hebersonmiliano.chatgpt.site', '/api/start', '/api/submit']) requireText(seducExam, marker, 'teste/jogos-diagnostica-prova.js');
 if (seducExam.includes('correct:') || read('teste/jogos-diagnostica-prova.html').includes('Painel do professor')) throw new Error('A prova diagnóstica expõe o gabarito ou o painel do professor.');

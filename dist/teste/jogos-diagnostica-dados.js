@@ -1,6 +1,6 @@
 // Conteúdo de estudo e questões inéditas de treino. A prova oficial fica somente no servidor.
 window.DIAG_DATA = {
-  title: '2ª Avaliação Diagnóstica SEDUC — Jogos Digitais',
+  title: '2ª Avaliação Diagnóstica SAEP — Jogos Digitais',
   missions: [
     {
       id: 'interface', icon: '🧭', title: 'Interface que orienta', subtitle: 'UI, UX, menus, tutoriais e acessibilidade',
